@@ -13,7 +13,16 @@ Dokumenty zostają w przeglądarce. Brak kont i synchronizacji. Otwarty plik nie
 
 Podgląd oczyszcza HTML za pomocą DOMPurify i nie pobiera obrazów z dokumentów. Linki HTTP(S) otwierają się w nowej karcie. Nieobsługiwane są względne pliki załączników.
 
-## Uruchomienie
+## Instalacja na komputerze
+
+Otwórz aplikację bezpośrednio w zwykłym oknie Chrome lub Edge. Gdy przeglądarka udostępni instalator, przycisk zmieni nazwę na „Zainstaluj aplikację”. Do tego czasu „Jak zainstalować aplikację” pokazuje instrukcje. Instalację można też wybrać z menu przeglądarki:
+
+- Chrome: ⋮ → Przesyłaj, zapisuj i udostępniaj → Zainstaluj stronę jako aplikację.
+- Edge: … → Więcej narzędzi → Aplikacje → Zainstaluj tę witrynę jako aplikację.
+
+Instalator może być niedostępny w trybie prywatnym, w oknie innej aplikacji lub z powodu zasad administratora. Sama strona nie może wymusić jego uruchomienia. Jeśli aplikacja została już zainstalowana, sprawdź listę aplikacji przeglądarki.
+
+## Uruchomienie lokalne
 
 Gotowe pliki statyczne, bez procesu budowania. `python -m http.server 4182 --bind 127.0.0.1`, następnie http://127.0.0.1:4182. Do publikacji wystarczy serwer HTTPS lub GitHub Pages z gałęzi `main`, katalog `/`.
 

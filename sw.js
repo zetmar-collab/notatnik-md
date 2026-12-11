@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = 'notatnik-md-v2';
+const CACHE = 'notatnik-md-v3';
 const PREFIX = 'notatnik-md-';
-const ASSETS = ['./','./index.html','./style.css','./core.js','./app.js','./vendor/marked.umd.js','./vendor/purify.min.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
+const ASSETS = ['./','./index.html','./style.css','./core.js','./install.js','./app.js','./vendor/marked.umd.js','./vendor/purify.min.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {

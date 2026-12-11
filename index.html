@@ -11,6 +11,7 @@
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+  <script defer src="./install.js"></script>
   <script defer src="./vendor/marked.umd.js"></script>
   <script defer src="./vendor/purify.min.js"></script>
   <script defer src="./core.js"></script>
@@ -30,7 +31,7 @@
     <div class="sidebar-bottom">
       <p><span class="dot"></span> Tylko na tym urządzeniu</p>
       <p class="small">Szkice zapisują się w przeglądarce. Pobierz plik, aby zachować własną kopię.</p>
-      <button id="install" class="secondary wide">↓ Zainstaluj aplikację</button>
+      <button id="install" class="secondary wide">↓ Jak zainstalować aplikację</button>
       <div class="bottom-actions"><button id="help">? Pomoc</button><button id="theme" aria-label="Zmień motyw">◐ Motyw</button></div>
     </div>
   </aside>
@@ -60,7 +61,7 @@
   </main>
   <div id="toast" role="status" hidden></div>
   <dialog id="helpDialog"><div class="dialog-header"><h2>Twój podręczny notatnik</h2><button data-close="helpDialog" aria-label="Zamknij pomoc">×</button></div><p>Otwórz plik <b>.md</b>, <b>.markdown</b> lub <b>.txt</b> albo zacznij nowy dokument. Podgląd pokazuje formatowanie Markdown na żywo. Pliki tekstowe wyświetla bez formatowania.</p><div class="cheatsheet"><code># Nagłówek</code><span>Duży tytuł</span><code>**pogrubienie**</code><span><b>Pogrubiony tekst</b></span><code>*kursywa*</code><span><em>Pochylony tekst</em></span><code>- punkt</code><span>Lista punktowana</span><code>- [ ] zadanie</code><span>Lista zadań</span><code>[opis](https://…)</code><span>Odnośnik</span><code>Ctrl+B / Ctrl+I</code><span>Pogrubienie / kursywa</span><code>Ctrl+S / Ctrl+O</code><span>Pobierz / otwórz plik</span></div><p><b>Zapis:</b> szkice są przechowywane tylko w tej przeglądarce. Przycisk „Pobierz plik” zapisuje kopię; nie nadpisuje otwartego pliku. Czyszczenie danych przeglądarki może usunąć szkice. Nie ma synchronizacji między urządzeniami.</p><p><b>Offline:</b> po pierwszym pełnym otwarciu aplikacja działa bez internetu. Zewnętrzne obrazy w dokumentach nie są pobierane; podgląd pokazuje ich opis.</p><p>Obsługiwane kodowanie plików: UTF-8. Limit: 2 MB na plik. Gdy biblioteka zmieni się w innym oknie, zapis w tym oknie zatrzyma się. Pobierz wtedy własne pliki przed odświeżeniem.</p></dialog>
-  <dialog id="installDialog"><div class="dialog-header"><h2>Zainstaluj Notatnik MD</h2><button data-close="installDialog" aria-label="Zamknij instalację">×</button></div><p id="installInfo"></p><p>Po instalacji aplikację znajdziesz obok innych aplikacji. Do pierwszego otwarcia potrzebujesz internetu.</p></dialog>
+  <dialog id="installDialog"><div class="dialog-header"><h2>Zainstaluj Notatnik MD</h2><button data-close="installDialog" aria-label="Zamknij instalację">×</button></div><p id="installInfo" role="status"></p><button id="installNow" class="primary wide" hidden>↓ Otwórz instalator</button><div id="installSteps"><p>Otwórz ten adres bezpośrednio w Chrome lub Edge, w zwykłym oknie przeglądarki. Tryb incognito i okno wewnątrz innej aplikacji mogą nie obsługiwać instalacji.</p><ol><li><b>Chrome na komputerze:</b> menu ⋮ → Przesyłaj, zapisuj i udostępniaj → Zainstaluj stronę jako aplikację.</li><li><b>Edge na komputerze:</b> menu … → Więcej narzędzi → Aplikacje → Zainstaluj tę witrynę jako aplikację.</li><li><b>Android:</b> menu Chrome ⋮ → Zainstaluj aplikację lub Dodaj do ekranu głównego.</li><li><b>iPhone i iPad:</b> Safari → Udostępnij → Do ekranu początkowego.</li></ol><p>Jeśli opcja instalacji jest niedostępna, sprawdź, czy Notatnik MD jest już na liście aplikacji przeglądarki. W komputerze zarządzanym przez firmę instalację może ograniczać administrator.</p></div><p>Po instalacji aplikację znajdziesz obok innych aplikacji. Do pierwszego otwarcia potrzebujesz internetu.</p></dialog>
   <dialog id="deleteDialog"><h2>Usunąć ten dokument?</h2><p id="deleteName"></p><p>Dokument zniknie z biblioteki tej przeglądarki. Pobrany plik pozostanie na urządzeniu.</p><div class="dialog-actions"><button data-close="deleteDialog" class="secondary">Anuluj</button><button id="confirmDelete" class="primary danger-bg">Usuń dokument</button></div></dialog>
 </body>
 </html>

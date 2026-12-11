@@ -29,7 +29,7 @@ test('offline navigation and cached scripts still load with network unavailable'
   const w = worker(); await w.lifecycle('install');
   assert.match(await (await w.request('https://example.test/notatnik-md/','navigate')).text(), /<title>Notatnik MD/);
   assert.match(await (await w.request('https://example.test/notatnik-md/app.js')).text(), /function render/);
-  assert.equal(w.entries.size, 12);
+  assert.equal(w.entries.size, 13);
 });
 test('worker does not intercept sibling apps or external requests', async () => {
   const w = worker(); await w.lifecycle('install');
@@ -38,5 +38,5 @@ test('worker does not intercept sibling apps or external requests', async () => 
 });
 test('worker upgrades preserve caches belonging to other apps', async () => {
   const w = worker(); await w.lifecycle('activate');
-  assert.deepEqual(w.removed,['notatnik-md-v1']);
+  assert.deepEqual(w.removed,['notatnik-md-v1','notatnik-md-v2']);
 });

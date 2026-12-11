@@ -6,7 +6,7 @@
   const KEY = 'notatnik-md-library-v1';
   const START = '# Miejsce na Twój pomysł\n\nKażda dobra historia zaczyna się od **pierwszego zdania**. Zapisz myśl, uporządkuj plan albo po prostu zacznij pisać.\n\n## Dzisiaj chcę…\n\n- [ ] Zapisać dobry pomysł\n- [ ] Przygotować plan na jutro\n- [ ] Zrobić miejsce na coś nowego\n\n> Nie musisz mieć gotowej odpowiedzi. Czasem wystarczy dobra notatka.\n\n## Wszystko pod ręką\n\nUżyj przycisków nad tekstem albo pisz w Markdown. Podgląd po prawej zmienia się na żywo.\n\n| Skrót | Działanie |\n| --- | --- |\n| Ctrl + B | Pogrubienie |\n| Ctrl + S | Pobierz plik |\n| Ctrl + O | Otwórz plik |\n\nSzkice zostają **na tym urządzeniu**. Pobierz plik, aby zachować własną kopię.\n';
   const editor = $('editor');
-  let docs = [], active, persistent = true, previewTimer, deferredInstall, toastTimer, revision = '', remoteConflict = false;
+  let docs = [], active, persistent = true, previewTimer, toastTimer, revision = '', remoteConflict = false;
   const makeDoc = (name = 'Bez tytułu.md', text = '', type = C.typeFor(name)) => ({ id: crypto.randomUUID(), name: C.filename(name, type), text, type, updated: Date.now() });
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -197,17 +197,6 @@
   let theme = 'light'; try { theme = localStorage.getItem('notatnik-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (_) {}
   document.body.classList.toggle('dark', theme === 'dark');
   $('theme').onclick = () => { const dark = document.body.classList.toggle('dark'); try { localStorage.setItem('notatnik-theme', dark ? 'dark' : 'light'); } catch (_) {} };
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
-  $('install').onclick = async () => {
-    if (deferredInstall) { try { await deferredInstall.prompt(); const choice = await deferredInstall.userChoice; if (choice.outcome === 'accepted') toast('Zaakceptowano instalację.'); deferredInstall = null; } catch (_) { deferredInstall = null; installationHelp(); } }
-    else installationHelp();
-  };
-  function installationHelp() {
-    const apple = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    $('installInfo').textContent = matchMedia('(display-mode:standalone)').matches ? 'Aplikacja jest już otwarta w osobnym oknie.' : apple ? 'W Safari wybierz Udostępnij, a następnie „Do ekranu początkowego”.' : 'W Chrome lub Edge otwórz menu przeglądarki i znajdź opcję instalacji strony jako aplikacji. Na komputerze sprawdź też ikonę instalacji po prawej stronie paska adresu. Dostępność opcji zależy od przeglądarki.';
-    $('installDialog').showModal();
-  }
-  window.addEventListener('appinstalled', () => { deferredInstall = null; $('install').textContent = '✓ Aplikacja zainstalowana'; });
   window.addEventListener('beforeunload', e => { if (remoteConflict || !persistent || $('saveStatus').textContent.startsWith('Nie zapisano')) { e.preventDefault(); e.returnValue = ''; } });
   function connection(ready = false) { $('connection').textContent = navigator.onLine ? (ready ? '● Gotowy do pracy offline' : '● Praca na urządzeniu') : '● Tryb offline'; }
   window.addEventListener('online', () => connection(!!navigator.serviceWorker?.controller)); window.addEventListener('offline', () => connection());
