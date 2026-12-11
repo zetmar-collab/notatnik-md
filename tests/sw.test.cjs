@@ -7,10 +7,10 @@ const path = require('node:path');
 function worker() {
   const handlers = {}, entries = new Map(), removed = [];
   const scope = 'https://example.test/notatnik-md/';
-  const cache = { addAll: async assets => { for (const asset of assets) entries.set(new URL(asset,scope).href, fs.readFileSync(path.join(__dirname,'..',asset === './' ? 'index.html' : asset))); }, keys: async () => [...entries.keys()] };
+  const cache = { addAll: async assets => { for (const request of assets) { assert.equal(request.cache, 'reload', 'a new offline cache must bypass stale browser HTTP entries'); const asset = new URL(request.url).pathname.replace('/notatnik-md/', '') || 'index.html'; entries.set(request.url, fs.readFileSync(path.join(__dirname,'..',asset))); } }, keys: async () => [...entries.keys()] };
   const caches = {
     open: async () => cache,
-    keys: async () => ['other-app-v1','notatnik-md-v1','notatnik-md-v2'],
+    keys: async () => ['other-app-v1','notatnik-md-v1','notatnik-md-v2','notatnik-md-v3','notatnik-md-v4'],
     delete: async key => removed.push(key),
     match: async request => {
       const url = new URL(typeof request === 'string' ? request : request.url, scope); url.search = '';
@@ -19,7 +19,7 @@ function worker() {
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8'), {
     self: { registration:{scope}, location:new URL(scope), skipWaiting:async()=>{}, clients:{claim:async()=>{}}, addEventListener:(name,fn)=>handlers[name]=fn },
-    caches, URL, fetch:async()=>{throw Error('offline');}
+    caches, URL, Request: class { constructor(asset, options) { this.url = new URL(asset, scope).href; this.cache = options.cache; } }, fetch:async()=>{throw Error('offline');}
   });
   async function lifecycle(name) { let pending; handlers[name]({waitUntil:p=>pending=p}); await pending; }
   async function request(url,mode='same-origin') { let response; handlers.fetch({request:{url,method:'GET',mode},respondWith:p=>response=p}); return response ? await response : undefined; }
@@ -38,5 +38,5 @@ test('worker does not intercept sibling apps or external requests', async () => 
 });
 test('worker upgrades preserve caches belonging to other apps', async () => {
   const w = worker(); await w.lifecycle('activate');
-  assert.deepEqual(w.removed,['notatnik-md-v1','notatnik-md-v2']);
+  assert.deepEqual(w.removed,['notatnik-md-v1','notatnik-md-v2','notatnik-md-v3']);
 });
