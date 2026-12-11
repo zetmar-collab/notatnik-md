@@ -10,7 +10,7 @@ function worker() {
   const cache = { addAll: async assets => { for (const request of assets) { assert.equal(request.cache, 'reload', 'a new offline cache must bypass stale browser HTTP entries'); const asset = new URL(request.url).pathname.replace('/notatnik-md/', '') || 'index.html'; entries.set(request.url, fs.readFileSync(path.join(__dirname,'..',asset))); } }, keys: async () => [...entries.keys()] };
   const caches = {
     open: async () => cache,
-    keys: async () => ['other-app-v1','notatnik-md-v1','notatnik-md-v2','notatnik-md-v3','notatnik-md-v4'],
+    keys: async () => ['other-app-v1','notatnik-md-v1','notatnik-md-v2','notatnik-md-v3','notatnik-md-v4','notatnik-md-v5'],
     delete: async key => removed.push(key),
     match: async request => {
       const url = new URL(typeof request === 'string' ? request : request.url, scope); url.search = '';
@@ -29,7 +29,7 @@ test('offline navigation and cached scripts still load with network unavailable'
   const w = worker(); await w.lifecycle('install');
   assert.match(await (await w.request('https://example.test/notatnik-md/','navigate')).text(), /<title>Notatnik MD/);
   assert.match(await (await w.request('https://example.test/notatnik-md/app.js')).text(), /function render/);
-  assert.equal(w.entries.size, 13);
+  assert.equal(w.entries.size, 14);
 });
 test('worker does not intercept sibling apps or external requests', async () => {
   const w = worker(); await w.lifecycle('install');
@@ -38,5 +38,5 @@ test('worker does not intercept sibling apps or external requests', async () => 
 });
 test('worker upgrades preserve caches belonging to other apps', async () => {
   const w = worker(); await w.lifecycle('activate');
-  assert.deepEqual(w.removed,['notatnik-md-v1','notatnik-md-v2','notatnik-md-v3']);
+  assert.deepEqual(w.removed,['notatnik-md-v1','notatnik-md-v2','notatnik-md-v3','notatnik-md-v4']);
 });

@@ -1,0 +1,17 @@
+{
+  "id": "/notatnik-md/",
+  "name": "Notatnik MD — edytor Markdown i TXT",
+  "short_name": "Notatnik MD",
+  "description": "Pisz i edytuj pliki Markdown i TXT. Podgląd na żywo, lokalne szkice i praca offline.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f3",
+  "theme_color": "#214e43",
+  "icons": [
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

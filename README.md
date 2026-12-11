@@ -15,6 +15,10 @@ Podgląd oczyszcza HTML za pomocą DOMPurify i nie pobiera obrazów z dokumentó
 
 ## Instalacja na komputerze
 
+Notatnik ma osobny identyfikator PWA `/notatnik-md/`, aby nie łączył się z innymi aplikacjami na tej samej domenie GitHub Pages. Wersja z `id: "./"` błędnie używała wspólnego identyfikatora domeny, co mogło otwierać Pracownię promptów zamiast instalować Notatnik. Nowy plik `notatnik.webmanifest` omija poprzednią kopię manifestu offline; stary adres manifestu pozostaje zgodny.
+
+Po aktualizacji otwórz adres Notatnika w zwykłej karcie i odśwież Ctrl+F5. Nie czyść danych całej domeny ani nie zaznaczaj usuwania danych podczas odinstalowania starego skrótu: przechowywane są tam również szkice i dane innych aplikacji.
+
 Otwórz aplikację bezpośrednio w zwykłym oknie Chrome lub Edge. Gdy przeglądarka udostępni instalator, przycisk zmieni nazwę na „Zainstaluj aplikację”. Do tego czasu „Jak zainstalować aplikację” pokazuje instrukcje. Instalację można też wybrać z menu przeglądarki:
 
 - Chrome: ⋮ → Przesyłaj, zapisuj i udostępniaj → Zainstaluj stronę jako aplikację.
