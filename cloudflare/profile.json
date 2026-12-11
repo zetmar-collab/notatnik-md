@@ -1,0 +1,16 @@
+{
+  "files": [
+    "index.html",
+    "app.js",
+    "core.js",
+    "install.js",
+    "style.css",
+    "sw.js",
+    "manifest.webmanifest",
+    "notatnik.webmanifest",
+    "icons",
+    "vendor"
+  ],
+  "title": "notatnik-md",
+  "domain": "notatnik-md.zetmar.com.pl"
+}
