@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#214e43">
+  <meta name="description" content="Twój spokojny edytor Markdown i TXT. Pisz, oglądaj podgląd i zapisuj pliki, również offline.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Notatnik MD · miejsce na Twoje słowa</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/marked.umd.js"></script>
+  <script defer src="./vendor/purify.min.js"></script>
+  <script defer src="./core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#editor">Przejdź do edytora</a>
+  <aside id="sidebar" aria-label="Biblioteka dokumentów">
+    <a class="brand" href="./" aria-label="Notatnik MD, strona główna"><span class="brand-icon">m<span>↓</span></span><span>notatnik<span class="brand-md">.md</span></span></a>
+    <p class="tagline">Miejsce na Twoje słowa.</p>
+    <button id="newDoc" class="primary wide">＋ Nowy dokument</button>
+    <button id="openFile" class="secondary wide">↥ Otwórz plik MD lub TXT</button>
+    <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" multiple hidden>
+    <div class="library-heading"><h2>MOJE DOKUMENTY</h2><span id="docCount"></span></div>
+    <label class="sr-only" for="docSearch">Szukaj dokumentu</label><input id="docSearch" type="search" placeholder="Szukaj dokumentu…" autocomplete="off">
+    <nav id="documents" aria-label="Zapisane dokumenty"></nav>
+    <div class="sidebar-bottom">
+      <p><span class="dot"></span> Tylko na tym urządzeniu</p>
+      <p class="small">Szkice zapisują się w przeglądarce. Pobierz plik, aby zachować własną kopię.</p>
+      <button id="install" class="secondary wide">↓ Zainstaluj aplikację</button>
+      <div class="bottom-actions"><button id="help">? Pomoc</button><button id="theme" aria-label="Zmień motyw">◐ Motyw</button></div>
+    </div>
+  </aside>
+  <button id="scrim" aria-label="Zamknij bibliotekę" hidden></button>
+  <main>
+    <header class="topbar">
+      <button id="menu" class="icon-button" aria-label="Pokaż dokumenty" aria-expanded="false">☰</button>
+      <div class="file-heading"><label class="sr-only" for="filename">Nazwa pliku</label><input id="filename" value="Powitanie.md" spellcheck="false" maxlength="120"><span id="saveStatus" role="status">Zapisano na urządzeniu</span></div>
+      <div class="header-actions"><button id="copy" class="secondary">Kopiuj</button><button id="download" class="primary">↓ <span>Pobierz plik</span></button><button id="more" class="icon-button" aria-label="Więcej opcji" aria-expanded="false">⋯</button></div>
+      <div id="moreMenu" class="popup" hidden><button id="exportMd">Pobierz jako Markdown (.md)</button><button id="exportTxt">Pobierz jako tekst źródłowy (.txt)</button><button id="duplicate">Utwórz kopię</button><button id="deleteDoc" class="danger">Usuń dokument…</button></div>
+    </header>
+    <section class="workspace-heading"><div><span class="eyebrow">PRZESTRZEŃ DO PISANIA</span><h1>Myśli w dobrym miejscu<span>.</span></h1></div><div class="view-switch" role="group" aria-label="Widok dokumentu"><button data-view="edit" aria-pressed="false">Edytor</button><button data-view="split" aria-pressed="true">Obok siebie</button><button data-view="preview" aria-pressed="false">Podgląd</button></div></section>
+    <div class="tools" role="toolbar" aria-label="Formatowanie Markdown">
+      <button data-format="heading" title="Nagłówek" aria-label="Wstaw nagłówek">H<span>1</span></button><i></i>
+      <button data-format="bold" title="Pogrubienie (Ctrl+B)" aria-label="Pogrubienie"><b>B</b></button><button data-format="italic" title="Kursywa (Ctrl+I)" aria-label="Kursywa"><em>I</em></button><button data-format="strike" title="Przekreślenie" aria-label="Przekreślenie"><s>S</s></button><i></i>
+      <button data-format="list" title="Lista" aria-label="Lista punktowana">☷</button><button data-format="task" title="Lista zadań" aria-label="Lista zadań">☑</button><button data-format="quote" title="Cytat" aria-label="Cytat">❞</button><button data-format="code" title="Kod" aria-label="Kod">&lt;/&gt;</button><button data-format="link" title="Link" aria-label="Wstaw link">↗</button><i></i><button id="findToggle" title="Znajdź i zamień (Ctrl+F)" aria-label="Znajdź i zamień">⌕</button>
+      <div class="format-type"><label class="sr-only" for="filetype">Typ dokumentu</label><select id="filetype"><option value="md">Markdown</option><option value="txt">Zwykły tekst</option></select></div>
+    </div>
+    <section id="findBar" class="findbar" aria-label="Znajdź i zamień" hidden>
+      <label class="sr-only" for="findText">Szukany tekst</label><input id="findText" placeholder="Znajdź tekst…"><label class="sr-only" for="replaceText">Zamień na</label><input id="replaceText" placeholder="Zamień na…"><span id="matchCount" aria-live="polite">0 wyników</span><button id="findNext">Następny</button><button id="replaceOne">Zamień</button><button id="replaceAll">Zamień wszystkie</button><button id="findClose" aria-label="Zamknij wyszukiwanie">×</button>
+    </section>
+    <section id="workspace" class="workspace" data-view="split">
+      <div class="editor-pane"><div class="pane-label"><span>TEKST ŹRÓDŁOWY</span><span id="extension">.md</span></div><label class="sr-only" for="editor">Treść dokumentu</label><textarea id="editor" spellcheck="true" placeholder="Zacznij pisać. Tutaj jest miejsce na Twój pomysł…" autocapitalize="sentences"></textarea></div>
+      <div class="preview-pane"><div class="pane-label"><span>PODGLĄD</span><span>na żywo <span class="dot"></span></span></div><article id="preview" class="prose" aria-label="Podgląd dokumentu" tabindex="0"></article></div>
+    </section>
+    <footer class="statusbar"><span id="stats">0 słów · 0 znaków</span><span id="connection"><span class="dot"></span> Gotowy do pracy</span><span class="desktop-hint">Ctrl + S · pobierz plik</span></footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="helpDialog"><div class="dialog-header"><h2>Twój podręczny notatnik</h2><button data-close="helpDialog" aria-label="Zamknij pomoc">×</button></div><p>Otwórz plik <b>.md</b>, <b>.markdown</b> lub <b>.txt</b> albo zacznij nowy dokument. Podgląd pokazuje formatowanie Markdown na żywo. Pliki tekstowe wyświetla bez formatowania.</p><div class="cheatsheet"><code># Nagłówek</code><span>Duży tytuł</span><code>**pogrubienie**</code><span><b>Pogrubiony tekst</b></span><code>*kursywa*</code><span><em>Pochylony tekst</em></span><code>- punkt</code><span>Lista punktowana</span><code>- [ ] zadanie</code><span>Lista zadań</span><code>[opis](https://…)</code><span>Odnośnik</span><code>Ctrl+B / Ctrl+I</code><span>Pogrubienie / kursywa</span><code>Ctrl+S / Ctrl+O</code><span>Pobierz / otwórz plik</span></div><p><b>Zapis:</b> szkice są przechowywane tylko w tej przeglądarce. Przycisk „Pobierz plik” zapisuje kopię; nie nadpisuje otwartego pliku. Czyszczenie danych przeglądarki może usunąć szkice. Nie ma synchronizacji między urządzeniami.</p><p><b>Offline:</b> po pierwszym pełnym otwarciu aplikacja działa bez internetu. Zewnętrzne obrazy w dokumentach nie są pobierane; podgląd pokazuje ich opis.</p><p>Obsługiwane kodowanie plików: UTF-8. Limit: 2 MB na plik. Gdy biblioteka zmieni się w innym oknie, zapis w tym oknie zatrzyma się. Pobierz wtedy własne pliki przed odświeżeniem.</p></dialog>
+  <dialog id="installDialog"><div class="dialog-header"><h2>Zainstaluj Notatnik MD</h2><button data-close="installDialog" aria-label="Zamknij instalację">×</button></div><p id="installInfo"></p><p>Po instalacji aplikację znajdziesz obok innych aplikacji. Do pierwszego otwarcia potrzebujesz internetu.</p></dialog>
+  <dialog id="deleteDialog"><h2>Usunąć ten dokument?</h2><p id="deleteName"></p><p>Dokument zniknie z biblioteki tej przeglądarki. Pobrany plik pozostanie na urządzeniu.</p><div class="dialog-actions"><button data-close="deleteDialog" class="secondary">Anuluj</button><button id="confirmDelete" class="primary danger-bg">Usuń dokument</button></div></dialog>
+</body>
+</html>
+
